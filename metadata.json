@@ -1,0 +1,6 @@
+{
+  "name": "Stand Pong",
+  "description": "Juego arcade tipo Pong con seis barras jugables inspiradas en habilidades anime y efectos visuales de alto impacto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
