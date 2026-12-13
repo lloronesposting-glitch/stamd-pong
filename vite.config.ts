@@ -86,10 +86,9 @@ export default defineConfig(() => {
           );
 
           fs.writeFileSync(path.join(distDir, 'stand-pong.html'), html, 'utf-8');
-          const publicDir = path.resolve(__dirname, 'public');
-          if (fs.existsSync(publicDir)) {
-            fs.writeFileSync(path.join(publicDir, 'stand-pong.html'), html, 'utf-8');
-          }
+          const publicAssetsDir = path.resolve(__dirname, 'public/assets');
+          fs.mkdirSync(publicAssetsDir, {recursive: true});
+          fs.writeFileSync(path.join(publicAssetsDir, 'index.html'), html, 'utf-8');
           const docsDir = path.resolve(__dirname, 'docs');
           fs.mkdirSync(docsDir, {recursive: true});
           fs.writeFileSync(path.join(docsDir, 'index.html'), html, 'utf-8');

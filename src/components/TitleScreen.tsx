@@ -79,7 +79,7 @@ export function TitleScreen({
         <div className="flex items-center gap-2 shrink-0">
           {!(typeof window !== 'undefined' && (window as unknown as {__STAND_PONG_STANDALONE__?: boolean}).__STAND_PONG_STANDALONE__) && (
             <a
-              href="./stand-pong.html"
+              href="./assets/index.html"
               download="index.html"
               className="inline-flex h-10 items-center gap-2 rounded-md border border-slate-700/80 bg-[#121624]/90 px-3.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 whitespace-nowrap shrink-0"
             >
