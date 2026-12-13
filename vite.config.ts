@@ -7,6 +7,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
@@ -28,8 +29,8 @@ export default defineConfig(() => {
           }
         },
       },
-      // Generates a self-contained single-file executable HTML (stand-pong.html)
-      // with inline CSS, IIFE JS bundle, and embedded base64 MP3 music.
+      // Generates a self-contained single-file HTML ready for GitHub Pages (docs/index.html)
+      // and direct single-file download (stand-pong.html).
       {
         name: 'build-standalone-html',
         apply: 'build',
@@ -47,9 +48,9 @@ export default defineConfig(() => {
 
           // Inline bundled stylesheets
           html = html.replace(
-            /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["'](\/assets\/[^"']+)["'][^>]*>/gi,
+            /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["'](\.?\/assets\/[^"']+)["'][^>]*>/gi,
             (_match, href: string) => {
-              const cssPath = path.join(distDir, href.replace(/^\//, ''));
+              const cssPath = path.join(distDir, href.replace(/^\.?\//, ''));
               if (!fs.existsSync(cssPath)) return '';
               const css = fs.readFileSync(cssPath, 'utf-8').replace(/<\/style/gi, '<\\/style');
               return `<style>${css}</style>`;
@@ -67,11 +68,11 @@ export default defineConfig(() => {
             bgmBootstrap = `<script>window.__STAND_PONG_STANDALONE__ = true; window.__STAND_PONG_BGM_DATA_URI__ = "data:audio/mpeg;base64,${mp3Base64}";</script>`;
           }
 
-          // Inline bundled JS as classic IIFE script so it executes via file:// without CORS errors
+          // Inline bundled JS as classic IIFE script so it executes cleanly on GitHub Pages or file://
           html = html.replace(
-            /<script\b[^>]*type=["']module["'][^>]*src=["'](\/assets\/[^"']+)["'][^>]*><\/script>/gi,
+            /<script\b[^>]*type=["']module["'][^>]*src=["'](\.?\/assets\/[^"']+)["'][^>]*><\/script>/gi,
             (_match, src: string) => {
-              const jsPath = path.join(distDir, src.replace(/^\//, ''));
+              const jsPath = path.join(distDir, src.replace(/^\.?\//, ''));
               if (!fs.existsSync(jsPath)) return '';
               const rawJs = fs.readFileSync(jsPath, 'utf-8');
               const iife = transformSync(rawJs, {
@@ -89,6 +90,9 @@ export default defineConfig(() => {
           if (fs.existsSync(publicDir)) {
             fs.writeFileSync(path.join(publicDir, 'stand-pong.html'), html, 'utf-8');
           }
+          const docsDir = path.resolve(__dirname, 'docs');
+          fs.mkdirSync(docsDir, {recursive: true});
+          fs.writeFileSync(path.join(docsDir, 'index.html'), html, 'utf-8');
         },
       },
     ],

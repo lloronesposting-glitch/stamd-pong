@@ -1,6 +1,6 @@
 import {StandId} from '../types/game';
 
-const DEFAULT_BGM_SRC = '/assets/aistudio/Steel_Ball_Run_OP__Holy_Steel_spotdown.org_25330b45.mp3';
+const DEFAULT_BGM_SRC = './assets/aistudio/Steel_Ball_Run_OP__Holy_Steel_spotdown.org_25330b45.mp3';
 
 class ArcadeAudioSynth {
   private ctx: AudioContext | null = null;
